@@ -1,0 +1,6 @@
+---
+apache_package: httpd
+
+apache_web_root: /var/www/html
+
+apache_index_file: "{{ apache_web_root }}/index.html"

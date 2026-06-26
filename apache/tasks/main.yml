@@ -1,0 +1,16 @@
+---
+- name: Install Apache
+  dnf:
+    name: "{{ apache_package }}"
+    state: present
+
+- name: Deploy index.html from template
+  template:
+    src: index.html.j2
+    dest: "{{ apache_index_file }}"
+  notify: Restart Apache
+
+- name: Start Apache
+  shell: httpd
+  args:
+    creates: /run/httpd/httpd.pid
